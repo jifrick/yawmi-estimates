@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f0f10" />
+    <meta name="description" content="Create a clear, professional service estimate in minutes. Free, private, and made by Yawmatic." />
+    <title>Yawmi - thoughtful estimates, made simple</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#workspace">Skip to estimate maker</a>
+    <header class="site-header">
+      <div class="shell nav">
+        <a class="wordmark" href="#top" aria-label="Yawmi home"><span class="mark" aria-hidden="true">y</span><span>yawmi<span class="wordmark-dot">.</span></span></a>
+        <nav aria-label="Main navigation">
+          <a href="#how">How it works</a>
+          <a href="#workspace">Make an estimate</a>
+          <a href="https://www.yawmatic.online/" target="_blank" rel="noopener noreferrer" class="brand-link">by Yawmatic <span aria-hidden="true">?</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero shell" aria-labelledby="hero-title">
+        <div class="hero-copy reveal">
+          <span class="eyebrow"><span class="live-dot" aria-hidden="true"></span> A free tool by Yawmatic</span>
+          <h1 id="hero-title">A better way to say <em>"here's the estimate."</em></h1>
+          <p>Make a clear, polished quote for your next client. Add your work, review the total, and download a PDF in minutes.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#workspace">Create an estimate <span aria-hidden="true">?</span></a>
+            <span>No account. No payment. No fuss.</span>
+          </div>
+        </div>
+        <div class="hero-preview reveal" aria-hidden="true">
+          <div class="hero-paper">
+            <div class="hero-paper-top"><span>ESTIMATE</span><span class="tiny-mark">y.</span></div>
+            <div class="hero-paper-title">Good work starts<br />with clarity.</div>
+            <div class="hero-paper-meta"><span>For your next project</span><span>01 / 03</span></div>
+            <div class="hero-paper-row"><span>Strategy & discovery</span><span>?12,000</span></div>
+            <div class="hero-paper-row"><span>Design & build</span><span>?28,000</span></div>
+            <div class="hero-paper-total"><span>Estimated total</span><strong>?40,000</strong></div>
+          </div>
+          <div class="hero-note">A little more clarity.<br />A lot more confidence. <span>?</span></div>
+        </div>
+      </section>
+
+      <section class="intro-strip" id="how" aria-label="How Yawmi works">
+        <div class="shell intro-inner">
+          <div><strong>01</strong><span>Describe the project</span></div>
+          <div><strong>02</strong><span>Set your price</span></div>
+          <div><strong>03</strong><span>Send a clean PDF</span></div>
+          <p>Your draft stays in this browser.</p>
+        </div>
+      </section>
+
+      <section class="workspace-section" id="workspace" aria-labelledby="workspace-title">
+        <div class="shell">
+          <div class="section-heading reveal">
+            <div><span class="eyebrow">The estimate maker</span><h2 id="workspace-title">Let's put it together.</h2><p>Fill in the essentials. Your document updates as you go.</p></div>
+            <span class="privacy-pill">Private by design <span aria-hidden="true">?</span></span>
+          </div>
+
+          <div class="work-grid">
+            <form id="estimate-form" class="editor" novalidate>
+              <div class="editor-header"><span class="editor-count">01 / Details</span><h3>The basics</h3><p>Who is this estimate from, and who is it for?</p></div>
+              <div class="field-grid">
+                <div class="field full"><label for="business">Your business name <span>*</span></label><input id="business" name="business" maxlength="90" required autocomplete="organization" placeholder="e.g. North Studio" /></div>
+                <div class="field"><label for="business-email">Your email</label><input id="business-email" name="businessEmail" type="email" maxlength="120" autocomplete="email" placeholder="hello@northstudio.com" /></div>
+                <div class="field"><label for="business-phone">Your phone</label><input id="business-phone" name="businessPhone" type="tel" maxlength="40" autocomplete="tel" placeholder="Optional" /></div>
+                <div class="field full"><label for="client">Client name <span>*</span></label><input id="client" name="client" maxlength="90" required placeholder="e.g. Bluebird Coffee" /></div>
+                <div class="field"><label for="client-email">Client email</label><input id="client-email" name="clientEmail" type="email" maxlength="120" placeholder="Optional" /></div>
+                <div class="field"><label for="project">Project name <span>*</span></label><input id="project" name="project" maxlength="110" required placeholder="e.g. Website refresh" /></div>
+                <div class="field"><label for="estimate-number">Estimate number</label><input id="estimate-number" name="number" maxlength="32" placeholder="EST-001" /></div>
+                <div class="field"><label for="date">Issued on <span>*</span></label><input id="date" name="date" type="date" required /></div>
+                <div class="field"><label for="valid-until">Valid until</label><input id="valid-until" name="validUntil" type="date" /></div>
+                <div class="field"><label for="currency">Currency</label><select id="currency" name="currency"><option value="INR">INR - Indian rupee</option><option value="USD">USD - US dollar</option><option value="EUR">EUR - Euro</option><option value="GBP">GBP - British pound</option><option value="AED">AED - UAE dirham</option><option value="CAD">CAD - Canadian dollar</option><option value="AUD">AUD - Australian dollar</option></select></div>
+              </div>
+
+              <div class="editor-divider"></div>
+              <div class="editor-header"><span class="editor-count">02 / Services</span><h3>What are you delivering?</h3><p>Break the work into items your client can understand.</p></div>
+              <div id="items" class="items" aria-live="polite"></div>
+              <button type="button" id="add-item" class="add-item"><span aria-hidden="true">+</span> Add another item</button>
+
+              <div class="editor-divider"></div>
+              <div class="editor-header"><span class="editor-count">03 / Final touches</span><h3>Make it yours.</h3><p>Optional details that make the next step clear.</p></div>
+              <div class="field-grid">
+                <div class="field"><label for="discount">Discount (%)</label><input id="discount" name="discount" type="number" min="0" max="100" step="0.01" value="0" inputmode="decimal" /></div>
+                <div class="field"><label for="tax">Tax (%)</label><input id="tax" name="tax" type="number" min="0" max="100" step="0.01" value="0" inputmode="decimal" /><small>Set the rate you need; Yawmi doesn't decide tax for you.</small></div>
+                <div class="field full"><label for="notes">Project notes</label><textarea id="notes" name="notes" maxlength="700" rows="3" placeholder="What is included, or what happens next?"></textarea></div>
+                <div class="field full"><label for="terms">Payment terms</label><textarea id="terms" name="terms" maxlength="500" rows="2" placeholder="e.g. 50% to start, balance on delivery"></textarea></div>
+              </div>
+              <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+              <div class="editor-actions"><button type="button" id="clear-draft" class="text-button">Start fresh</button><span>Saved on this device</span></div>
+            </form>
+
+            <aside class="preview-column" aria-label="Live estimate preview">
+              <div class="preview-toolbar"><div><span class="preview-indicator" aria-hidden="true"></span><strong>Live preview</strong></div><span>Ready when you are</span></div>
+              <article id="estimate-preview" class="estimate-paper" aria-labelledby="preview-title">
+                <div class="paper-heading"><span class="paper-label">ESTIMATE</span><span class="paper-signature">yawmi<span>.</span></span></div>
+                <h3 id="preview-title" class="paper-title">Your next great project.</h3>
+                <div class="paper-meta"><div><span>FROM</span><strong id="p-business">Your business</strong><small id="p-business-details"></small></div><div><span>PREPARED FOR</span><strong id="p-client">Your client</strong><small id="p-client-email"></small></div></div>
+                <div class="paper-dates"><div><span>ESTIMATE NO.</span><strong id="p-number">EST-001</strong></div><div><span>ISSUED</span><strong id="p-date">-</strong></div><div><span>VALID UNTIL</span><strong id="p-valid">-</strong></div></div>
+                <div class="paper-table-wrap"><table class="paper-table"><thead><tr><th scope="col">SERVICE</th><th scope="col">QTY</th><th scope="col">RATE</th><th scope="col">AMOUNT</th></tr></thead><tbody id="p-items"></tbody></table></div>
+                <div class="paper-calculation"><div><span>Subtotal</span><strong id="p-subtotal">?0.00</strong></div><div id="p-discount-row"><span id="p-discount-label">Discount (0%)</span><strong id="p-discount">-?0.00</strong></div><div id="p-tax-row"><span id="p-tax-label">Tax (0%)</span><strong id="p-tax">?0.00</strong></div><div class="paper-grand"><span>Estimated total</span><strong id="p-total">?0.00</strong></div></div>
+                <div id="p-notes-section" class="paper-extra"><span>PROJECT NOTES</span><p id="p-notes"></p></div>
+                <div id="p-terms-section" class="paper-extra"><span>PAYMENT TERMS</span><p id="p-terms"></p></div>
+                <footer class="paper-footer"><span>Thank you for considering this project.</span><span>Made with Yawmi by Yawmatic</span></footer>
+              </article>
+              <div class="download-panel"><button id="download-pdf" class="button primary wide" type="button">Download PDF <span aria-hidden="true">?</span></button><button id="print-estimate" class="button quiet wide" type="button">Print / save as PDF</button><p>Review your details before sharing. This is an estimate, not an invoice.</p></div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing shell"><span class="eyebrow">A Yawmatic little thing</span><h2>More time for the work.<br /><em>Less time on the paperwork.</em></h2><a href="https://www.yawmatic.online/" target="_blank" rel="noopener noreferrer">Explore Yawmatic <span aria-hidden="true">?</span></a></section>
+    </main>
+    <footer class="site-footer"><div class="shell"><a class="wordmark" href="#top"><span class="mark" aria-hidden="true">y</span><span>yawmi<span class="wordmark-dot">.</span></span></a><p>Thoughtful estimates, made simple.</p><span>c <span id="year"></span> Yawmatic</span></div></footer>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
+
