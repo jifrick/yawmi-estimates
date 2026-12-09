@@ -22,4 +22,3 @@ test('currency formatting supports INR and USD', () => {
   assert.match(money(12550, 'INR'), /125\.50/);
   assert.match(money(12550, 'USD'), /125\.50/);
 });
-

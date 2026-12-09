@@ -25,5 +25,4 @@ Vercel settings: framework **Vite**, build command `npm run build`, output direc
 
 ## Privacy
 
-Data is stored only in the browser's localStorage. Downloading a PDF occurs locally; nothing is submitted to Yawmatic. Clearing browser storage or using "Start fresh" removes the draft.
-
+Data is stored only in the browser's localStorage. Downloading a PDF occurs locally; nothing is submitted to Yawmatic. Clearing browser storage or using “Start fresh” removes the draft.

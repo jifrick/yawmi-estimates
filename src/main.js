@@ -14,9 +14,9 @@ function todayLocal() {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 function dateLabel(value) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value || '')) return '-';
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value || '')) return '—';
   const d = new Date(`${value}T12:00:00`);
-  return Number.isNaN(d.valueOf()) ? '-' : new Intl.DateTimeFormat('en', { day: 'numeric', month: 'short', year: 'numeric' }).format(d);
+  return Number.isNaN(d.valueOf()) ? '—' : new Intl.DateTimeFormat('en', { day: 'numeric', month: 'short', year: 'numeric' }).format(d);
 }
 function readFields() {
   return Object.fromEntries(fields.map(key => [key, String(form.elements.namedItem(key)?.value ?? '').trim()]));
@@ -70,13 +70,13 @@ function renderPreview({ data, items: quoteItems }) {
   catch { totals = { lines: [], subtotalCents: 0, discountCents: 0, taxCents: 0, totalCents: 0 }; }
   quoteItems.forEach((item, index) => {
     const tr = document.createElement('tr');
-    const cells = [item.description || `Service ${index + 1}`, item.quantity || '-', money(totals.lines[index]?.rateCents ?? 0, currency), money(totals.lines[index]?.amountCents ?? 0, currency)];
+    const cells = [item.description || `Service ${index + 1}`, item.quantity || '—', money(totals.lines[index]?.rateCents ?? 0, currency), money(totals.lines[index]?.amountCents ?? 0, currency)];
     cells.forEach(value => { const td = document.createElement('td'); td.textContent = value; tr.append(td); });
     body.append(tr);
   });
   put('p-subtotal', money(totals.subtotalCents, currency));
   put('p-discount-label', `Discount (${data.discount || 0}%)`);
-  put('p-discount', `-${money(totals.discountCents, currency)}`);
+  put('p-discount', `−${money(totals.discountCents, currency)}`);
   put('p-tax-label', `Tax (${data.tax || 0}%)`);
   put('p-tax', money(totals.taxCents, currency));
   put('p-total', money(totals.totalCents, currency));
@@ -136,7 +136,7 @@ function downloadPdf(quote) {
   function ensure(height) { if (y + height > bottom) newPage(); }
   function block(label, value, x, width) {
     set(7, muted, true); doc.text(label, x, y);
-    set(10, ink, true); const text = doc.splitTextToSize(pdfText(value || '-'), width); doc.text(text, x, y + 8);
+    set(10, ink, true); const text = doc.splitTextToSize(pdfText(value || '—'), width); doc.text(text, x, y + 8);
     return Math.max(15, 8 + text.length * 4.5);
   }
   set(9, orange, true); doc.text('ESTIMATE', M, y); set(18, ink, true); doc.text('yawmi.', R, y + 1, { align: 'right' }); y += 22;
@@ -195,4 +195,3 @@ $('clear-draft').addEventListener('click', () => {
 });
 $('year').textContent = new Date().getFullYear();
 restore();
-

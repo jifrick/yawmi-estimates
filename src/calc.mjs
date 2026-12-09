@@ -22,4 +22,3 @@ export function calculate(items, discountPercent = 0, taxPercent = 0) {
   const taxCents = Math.round(taxableCents * Math.round(tax * 100) / 10000);
   return { lines, subtotalCents, discountCents, taxCents, totalCents: taxableCents + taxCents };
 }
-
